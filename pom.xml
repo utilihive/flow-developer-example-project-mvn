@@ -8,6 +8,12 @@
         <encoding>UTF-8</encoding>
         <haltOnCoverageFailure>true</haltOnCoverageFailure>
         <jdk-version>25</jdk-version>
+        <!--
+            The example project had no Java sources before connect-doctor, so nothing bound
+            javac to a release level. Without this, javac falls back to its own old default,
+            which rejects connect-doctor's syntax.
+        -->
+        <maven.compiler.release>${jdk-version}</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <!-- Kotlin -->
@@ -17,14 +23,14 @@
 
         <!-- Dependency versions -->
         <assertj-version>3.27.7</assertj-version>
-        <flow-developer-sdk-version>12.365.0</flow-developer-sdk-version>
-        <jakarta.ws.rs-api-version>3.1.0</jakarta.ws.rs-api-version>
+        <flow-developer-sdk-version>12.481.0</flow-developer-sdk-version>
+        <jakarta.ws.rs-api-version>4.0.0</jakarta.ws.rs-api-version>
         <junit5-version>6.1.3</junit5-version>
         <slf4j-version>2.0.20</slf4j-version>
         <wiremock-version>3.13.2</wiremock-version>
 
         <!-- Plugins -->
-        <maven-exec-version>3.6.4</maven-exec-version>
+        <maven-exec-version>3.7.0</maven-exec-version>
         <maven-surefire-version>3.6.1</maven-surefire-version>
     </properties>
 

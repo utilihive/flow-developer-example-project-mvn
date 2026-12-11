@@ -1,0 +1,40 @@
+#!/bin/sh
+# Checks your local setup for the GridOS Connect SDK: the JDK, Maven, settings.xml, proxy
+# configuration and access to GE Vernova Artifactory, then runs one example test.
+#
+# Usage: ./connect-doctor [--json] [--skip-smoke-test]
+set -eu
+
+DIR="$(cd "$(dirname "$0")" && pwd)"
+DOCTOR="$DIR/src/main/java/ConnectDoctor.java"
+INSTALL_HINT="Install the JDK this SDK needs and make it the default java on your PATH. Installation guide: https://docs.software.gevernova.com/connect/latest/connect-sdk/installation.html#install-the-jdk"
+
+if ! command -v java >/dev/null 2>&1; then
+  echo "java was not found on your PATH." >&2
+  echo "$INSTALL_HINT" >&2
+  exit 1
+fi
+JAVA="$(command -v java)"
+
+# Every JDK since Java 7 prints this property the same way: "17", or "1.8" for Java 8.
+# On macOS, /usr/bin/java exists even with no JDK installed, and then prints nothing here.
+SPEC="$(java -XshowSettings:properties -version 2>&1 | sed -n 's/^[[:space:]]*java\.specification\.version = //p' | head -n 1)"
+if [ -z "$SPEC" ]; then
+  echo "No working JDK found: $JAVA did not start." >&2
+  echo "$INSTALL_HINT" >&2
+  exit 1
+fi
+
+MAJOR="${SPEC#1.}"
+MAJOR="${MAJOR%%.*}"
+MAJOR="${MAJOR%%-*}"
+case "$MAJOR" in
+  '' | *[!0-9]*) MAJOR=0 ;;
+esac
+if [ "$MAJOR" -lt 17 ]; then
+  echo "$JAVA is Java $SPEC, and connect-doctor needs Java 17 or later to run." >&2
+  echo "$INSTALL_HINT" >&2
+  exit 1
+fi
+
+exec java "$DOCTOR" "$@"

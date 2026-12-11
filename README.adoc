@@ -17,9 +17,18 @@ It is important to test flows during the development process, which is why the S
 
 For a more detailed walkthrough of the example flows and test features, check out the https://pages.github.software.gevernova.com/grid-platform/connect-docs-site/internal/connect/latest/getting-started/examples/e01/[Getting Started section] of the Connect documentation.
 
+== Check Your Setup
+
+Run `./connect-doctor` (macOS and Linux) or `connect-doctor.cmd` (Windows) from this project's root to check your JDK, Maven, `settings.xml` and access to GE Vernova Artifactory, and to run one example test.
+It names the next step for anything it finds wrong, and needs nothing beyond the JDK this SDK requires: no install, and no network access of its own, since Maven makes every network call with your own settings.
+Add `--json` for machine-readable output.
+Add `--skip-smoke-test` to run the setup checks without the example test; a skipped test does not verify the full setup, so this run exits nonzero.
+The Artifactory access check downloads the Maven plugins it needs again on every run, so allow time for those downloads.
+An AI coding agent that supports project skills can use the bundled `connect-doctor` skill under `.agents/skills/` or `.claude/skills/` to run the doctor and guide you through the next step. The doctor also works without an AI agent.
+
 == Installation
 
-The Connect SDK is a Maven dependency of the example project and requires https://docs.aws.amazon.com/corretto/latest/corretto-17-ug/downloads-list.html[Java 17].
+The Connect SDK is a Maven dependency of the example project and requires https://docs.aws.amazon.com/corretto/latest/corretto-25-ug/downloads-list.html[Java 25].
 You also need to add the software access credentials from your Connect license to the Maven settings to access the SDK.
 
 Create or edit the file located at `$HOME/.m2/settings.xml` on your computer and add the following `<server>` element:
